@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center; margin:20px;">Login</h2>
+
+<div style="max-width:400px; margin:auto;">
+
+  <input id="email" type="email" placeholder="Email"
+    style="width:100%; padding:10px; margin:5px 0;">
+
+  <input id="password" type="password" placeholder="Password"
+    style="width:100%; padding:10px; margin:5px 0;">
+
+  <button id="loginBtn"
+    style="width:100%; padding:12px; background:black; color:white;">
+    Login
+  </button>
+
+  <p style="text-align:center; margin-top:10px;">
+    New user? <a href="signup.html">Create account</a>
+  </p>
+</div>
+
+<script>
+  document.getElementById("loginBtn").addEventListener("click", async function () {
+
+    const emailInput = document.getElementById("email").value.trim();
+    const passwordInput = document.getElementById("password").value.trim();
+
+    if (!emailInput || !passwordInput) {
+      alert("Fill all fields");s
+      return;
+    }
+
+    // 🔁 FRONTEND-ONLY LOGIN (localStorage version)
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (!storedUser) {
+      alert("No user found. Please signup.");
+      return;
+    }
+
+    if (
+      emailInput === storedUser.email &&
+      passwordInput === storedUser.password
+    ) {
+      localStorage.setItem("loggedIn", "true");
+      alert("Login successful ✅");
+      window.location.href = "index.html";
+    } else {
+      alert("Invalid email or password ❌");
+    }
+  });
+</script>
+
+</body>
+</html>

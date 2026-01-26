@@ -1,0 +1,32 @@
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<button id="payBtn">Pay ₹1999</button>
+
+<script>
+document.getElementById("payBtn").onclick = async function () {
+
+  const res = await fetch("http://localhost:5000/create-order", {
+    method: "POST"
+  });
+
+  const order = await res.json();
+
+  const options = {
+    key: "YOUR_KEY_ID",
+    amount: order.amount,
+    currency: "INR",
+    order_id: order.id,
+    name: "brkthru",
+    description: "Order Payment",
+    method: {
+      upi: true
+    },
+    handler: function (response) {
+      window.location.href = "success.html";
+    }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+};
+</script>

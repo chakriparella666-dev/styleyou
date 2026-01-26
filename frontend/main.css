@@ -1,0 +1,79 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* BODY */
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* LOGIN CARD */
+  .login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 48px 36px;
+    border: 2px solid #000;
+  }
+  
+  /* TITLE */
+  .login-container h2 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  
+  /* INPUTS */
+  .login-container input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    border: 2px solid #000;
+    outline: none;
+  }
+  
+  .login-container input::placeholder {
+    color: #555;
+  }
+  
+  /* BUTTON */
+  .login-container button {
+    width: 100%;
+    padding: 14px;
+    background: #000;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  
+  .login-container button:hover {
+    background: #111;
+  }
+  
+  /* FOOTER */
+  .login-footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  .login-footer a {
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  
