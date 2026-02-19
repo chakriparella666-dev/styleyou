@@ -1,5 +1,5 @@
 const options = {
-    key: "",   // your REAL test key
+    key: "rzp_live_S8X4cn0FFuLl30",   // your REAL test key
     amount: order.amount,      // FROM backend
     currency: "INR",
     order_id: order.id,        // 🔴 THIS IS REQUIRED
@@ -9,7 +9,7 @@ const options = {
       console.log("SUCCESS", response);
   
       const verifyRes = await fetch(
-        "http://localhost:5000/api/payment/verify-payment",
+        "https://brkthrough-api.onrender.com/api/payment/verify-payment",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

@@ -7,8 +7,8 @@ app.use(cors());
 app.use(express.json());
 
 const razorpay = new Razorpay({
-  key_id: "YOUR_KEY_ID",
-  key_secret: "YOUR_KEY_SECRET",
+  key_id: "rzp_live_S8X4cn0FFuLl30",
+  key_secret: "MiEDcDD3YsNrrN74lVqUfSvr",
 });
 
 app.post("/create-order", async (req, res) => {
