@@ -1,51 +1,125 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <title>Sign Up</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Premium Store</title>
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+    }
+
+    .login-logo {
+      font-family: "Great Vibes", cursive;
+      font-size: 50px;
+      color: var(--primary);
+      margin-bottom: 30px;
+      text-decoration: none;
+    }
+
+    .auth-card {
+      width: 350px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      background: white;
+    }
+
+    .auth-card h2 {
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .auth-group {
+      margin-bottom: 14px;
+    }
+
+    .auth-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .auth-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #a6a6a6;
+      border-radius: 3px;
+      outline-color: var(--secondary);
+    }
+
+    .auth-btn {
+      width: 100%;
+      background-color: var(--secondary);
+      border: 1px solid #a88734;
+      padding: 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+      margin-top: 10px;
+    }
+
+    .auth-btn:hover {
+      background-color: #f7ca00;
+    }
+  </style>
 </head>
+
 <body>
+  <a href="index.html" class="login-logo">brkthru</a>
 
-<h2 style="text-align:center; margin:20px;">Create Account</h2>
+  <div class="auth-card">
+    <h2>Create account</h2>
+    <div class="auth-group">
+      <label>Your name</label>
+      <input id="name" placeholder="First and last name">
+    </div>
+    <div class="auth-group">
+      <label>Email</label>
+      <input id="email" type="email">
+    </div>
+    <div class="auth-group">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="At least 6 characters">
+    </div>
+    <button id="signupBtn" class="auth-btn">Create your account</button>
+    <p style="font-size: 12px; margin-top: 24px; border-top: 1px solid #eee; padding-top: 16px;">
+      Already have an account? <a href="login.html" style="color: #0066c0; text-decoration:none;">Sign in</a>
+    </p>
+  </div>
 
-<div style="max-width:400px; margin:auto;">
-  <input id="name" placeholder="Full Name" style="width:100%; padding:10px; margin:5px 0;">
-  <input id="email" placeholder="Email" style="width:100%; padding:10px; margin:5px 0;">
-  <input id="password" type="password" placeholder="Password" style="width:100%; padding:10px; margin:5px 0;">
+  <script>
+    document.getElementById("signupBtn").addEventListener("click", function () {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
 
-  <button onclick="signup()" style="width:100%; padding:12px; background:black; color:white;">
-    Sign Up
-  </button>
-
-  <p style="text-align:center; margin-top:10px;">
-    Already have an account? <a href="login.html">Login</a>
-  </p>
-</div>
-
-<script>
-    function signup() {
-      const nameInput = document.getElementById("name").value.trim();
-      const emailInput = document.getElementById("email").value.trim();
-      const passwordInput = document.getElementById("password").value.trim();
-  
-      if (!nameInput || !emailInput || !passwordInput) {
-        alert("Fill all fields");
+      if (!name || !email || !password) {
+        alert("Please fill in all fields");
         return;
       }
-  
-      const user = {
-        name: nameInput,
-        email: emailInput,
-        password: passwordInput
-      };
-  
+
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters");
+        return;
+      }
+
+      const user = { name, email, password };
       localStorage.setItem("user", JSON.stringify(user));
-      alert("Signup successful 🎉");
+      alert("Account created successfully! Please sign in.");
       window.location.href = "login.html";
-    }
+    });
   </script>
-  
-
-
 </body>
+
 </html>

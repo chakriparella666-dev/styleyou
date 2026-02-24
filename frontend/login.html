@@ -1,62 +1,159 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Login</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Premium Store</title>
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+    }
+
+    .login-logo {
+      font-family: "Great Vibes", cursive;
+      font-size: 50px;
+      color: var(--primary);
+      margin-bottom: 30px;
+      text-decoration: none;
+    }
+
+    .auth-card {
+      width: 350px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      background: white;
+    }
+
+    .auth-card h2 {
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .auth-group {
+      margin-bottom: 14px;
+    }
+
+    .auth-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .auth-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #a6a6a6;
+      border-radius: 3px;
+      outline-color: var(--secondary);
+    }
+
+    .auth-btn {
+      width: 100%;
+      background-color: var(--secondary);
+      border: 1px solid #a88734;
+      padding: 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+      margin-top: 10px;
+    }
+
+    .auth-btn:hover {
+      background-color: #f7ca00;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: #e7e7e7;
+      margin: 24px 0;
+      position: relative;
+    }
+
+    .divider span {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 0 10px;
+      color: #767676;
+      font-size: 12px;
+    }
+
+    .new-user-btn {
+      width: 100%;
+      background: #eff1f3;
+      border: 1px solid #adb1b8;
+      padding: 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      color: black;
+    }
+  </style>
 </head>
 
 <body>
+  <a href="index.html" class="login-logo">brkthru</a>
 
-  <h2 style="text-align:center; margin:20px;">Login</h2>
-
-  <div style="max-width:400px; margin:auto;">
-
-    <input id="email" type="email" placeholder="Email" style="width:100%; padding:10px; margin:5px 0;">
-
-    <input id="password" type="password" placeholder="Password" style="width:100%; padding:10px; margin:5px 0;">
-
-    <button id="loginBtn" style="width:100%; padding:12px; background:black; color:white;">
-      Login
-    </button>
-
-    <p style="text-align:center; margin-top:10px;">
-      New user? <a href="signup.html">Create account</a>
-    </p>
+  <div class="auth-card">
+    <h2>Sign in</h2>
+    <div class="auth-group">
+      <label>Email or mobile phone number</label>
+      <input id="email" type="email">
+    </div>
+    <div class="auth-group">
+      <label>Password</label>
+      <input id="password" type="password">
+    </div>
+    <button id="loginBtn" class="auth-btn">Sign in</button>
+    <p style="font-size: 12px; margin-top: 16px;">By continuing, you agree to brkthru's Conditions of Use and Privacy
+      Notice.</p>
   </div>
 
-  <script>
-    document.getElementById("loginBtn").addEventListener("click", async function () {
+  <div class="divider"><span>New to our store?</span></div>
+  <a href="signup.html" class="new-user-btn" style="width: 350px;">Create your account</a>
 
+  <script>
+    document.getElementById("loginBtn").addEventListener("click", function () {
       const emailInput = document.getElementById("email").value.trim();
       const passwordInput = document.getElementById("password").value.trim();
 
       if (!emailInput || !passwordInput) {
-        alert("Fill all fields");
+        alert("Enter your email and password");
         return;
       }
 
-      // 🔁 FRONTEND-ONLY LOGIN (localStorage version)
       const storedUser = JSON.parse(localStorage.getItem("user"));
 
       if (!storedUser) {
-        alert("No user found. Please signup.");
+        alert("Account not found. Please create one.");
         return;
       }
 
-      if (
-        emailInput === storedUser.email &&
-        passwordInput === storedUser.password
-      ) {
+      if (emailInput === storedUser.email && passwordInput === storedUser.password) {
         localStorage.setItem("loggedIn", "true");
-        alert("Login successful ✅");
         window.location.href = "index.html";
       } else {
-        alert("Invalid email or password ❌");
+        alert("The email or password you entered is incorrect.");
       }
     });
   </script>
-
 </body>
 
 </html>

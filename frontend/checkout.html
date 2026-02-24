@@ -1,174 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>Checkout</title>
-  <link rel="stylesheet" href="checkout.css">
+  <title>Checkout - Premium Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Razorpay -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    .checkout-wrapper {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
     }
 
-    .checkout-container {
-      max-width: 600px;
-      margin: 20px auto;
-      padding: 20px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
+    .form-section {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .center {
-      text-align: center;
+    .form-group {
+      margin-bottom: 20px;
     }
 
-    input {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
-    button {
+    .form-group input {
       width: 100%;
       padding: 12px;
-      background: black;
-      color: white;
-      border: none;
-      cursor: pointer;
-      margin-top: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      outline-color: var(--accent);
+    }
+
+    .order-summary-card {
+      background: #f8f8f8;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #eee;
     }
 
     .order-item {
       display: flex;
       gap: 15px;
-      align-items: center;
+      padding: 15px 0;
       border-bottom: 1px solid #ddd;
-      padding: 10px 0;
     }
 
     .order-item img {
-      width: 70px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 5px;
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 4px;
     }
 
-    .order-details p {
-      margin: 2px 0;
+    .place-order-btn {
+      width: 100%;
+      background-color: var(--secondary);
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 24px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
   </style>
 </head>
 
-<body>
+<body style="background-color: white;">
+  <header class="header">
+    <div class="navbar" style="grid-template-columns: auto 1fr;">
+      <a href="index.html" class="logo">brkthru</a>
+      <div style="text-align:center; font-weight:600; font-size:20px;">Checkout</div>
+    </div>
+  </header>
 
-<h2 class="center">Checkout</h2>
+  <div class="checkout-wrapper">
+    <div class="form-section">
+      <h3 style="margin-bottom: 24px;">1. Shipping Address</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input id="name" placeholder="First and Last name">
+      </div>
+      <div class="form-group">
+        <label>Street Address</label>
+        <input id="address" placeholder="Flat, House no., Area, Colony">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input id="phone" placeholder="10-digit mobile number">
+      </div>
 
-<div class="checkout-container">
+      <h3 style="margin-top: 40px; margin-bottom:24px;">2. Payment Method</h3>
+      <div style="padding: 20px; border: 1px solid var(--secondary); border-radius: 8px; background: #fffcf5;">
+        <input type="radio" checked style="width:auto;">
+        <span style="font-weight:600; margin-left:10px;">Razorpay (UPI, Card, Net Banking)</span>
+      </div>
+    </div>
 
-  <h3>Delivery Details</h3>
-  <input id="name" placeholder="Full Name">
-  <input id="address" placeholder="Address">
-  <input id="phone" placeholder="Phone Number">
+    <div class="order-summary-card">
+      <h3>Order Summary</h3>
+      <div id="items-list" style="margin-top: 20px;"></div>
 
-  <h3>Order Summary</h3>
-  <div id="order-summary"></div>
+      <div style="margin-top: 24px; border-top: 1px solid #ddd; padding-top: 16px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span>Items:</span>
+          <span id="items-total">₹0</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span>Delivery:</span>
+          <span style="color:#007600;">FREE</span>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; font-size:20px; font-weight:700; color:#B12704; border-top:1px solid #ddd; padding-top:12px; margin-top:12px;">
+          <span>Order Total:</span>
+          <span id="final-total">₹0</span>
+        </div>
+      </div>
 
-  <h3 id="total"></h3>
+      <button class="place-order-btn" onclick="placeOrder()">Place your order</button>
+    </div>
+  </div>
 
-  <button onclick="placeOrder()">Place Order</button>
-</div>
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-<script>
-console.log("✅ checkout.html loaded");
+    function renderSummary() {
+      const list = document.getElementById("items-list");
+      let total = 0;
 
-const cart = JSON.parse(localStorage.getItem("cart")) || [];
-const user = JSON.parse(localStorage.getItem("user"));
+      cart.forEach(item => {
+        total += item.price;
+        const div = document.createElement("div");
+        div.className = "order-item";
+        div.innerHTML = `
+          <img src="${item.image || 'https://via.placeholder.com/60'}" alt="${item.name}">
+          <div>
+            <div style="font-weight:600; font-size:14px;">${item.name}</div>
+            <div style="color:#B12704; font-weight:700;">₹${item.price}</div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
 
-/* ---------- PAGE LOAD ---------- */
-document.addEventListener("DOMContentLoaded", () => {
-  renderOrder();
-});
-
-/* ---------- RENDER ORDER ---------- */
-function renderOrder() {
-  let total = 0;
-  const summary = document.getElementById("order-summary");
-  summary.innerHTML = "";
-  cart.forEach(item => {
-  total += item.price;
-
-  const itemDiv = document.createElement("div");
-  itemDiv.className = "order-item";
-
-  const img = document.createElement("img");
-  img.src = item.image;          // ✅ Cloudinary URL
-  img.alt = item.name;
-  img.loading = "eager";         // prevents flicker
-  img.decoding = "async";
-
-  const details = document.createElement("div");
-  details.className = "order-details";
-  details.innerHTML = `
-    <p><strong>${item.name}</strong></p>
-    <p>₹${item.price}</p>
-  `;
-
-  itemDiv.appendChild(img);
-  itemDiv.appendChild(details);
-  summary.appendChild(itemDiv);
-});
-
-
-
-  document.getElementById("total").innerText = `Total: ₹${total}`;
-}
-
-/* ---------- MAIN ---------- */
-function placeOrder() {
-  const name = nameInput();
-  const address = addressInput();
-  const phone = phoneInput();
-
-  if (!name || !address || !phone) {
-    alert("Fill all details");
-    return;
-  }
-
-  const total = cart.reduce((s, i) => s + i.price, 0);
-  openRazorpay(total);
-}
-
-/* ---------- RAZORPAY ---------- */
-function openRazorpay(amount) {
-  const options = {
-    key: "rzp_live_S8X4cn0FFuLl30",
-    amount: amount * 100,
-    currency: "INR",
-    name: "Brkthru Store",
-
-    handler: async function (response) {
-      alert("Payment successful 🎉");
-      localStorage.removeItem("cart");
-      window.location.href = "index.html";
-    },
-
-    prefill: {
-      name: nameInput(),
-      contact: phoneInput()
+      document.getElementById("items-total").innerText = "₹" + total;
+      document.getElementById("final-total").innerText = "₹" + total;
     }
-  };
 
-  new Razorpay(options).open();
-}
+    renderSummary();
 
-/* ---------- HELPERS ---------- */
-const nameInput = () => document.getElementById("name").value.trim();
-const addressInput = () => document.getElementById("address").value.trim();
-const phoneInput = () => document.getElementById("phone").value.trim();
-</script>
+    function placeOrder() {
+      const name = document.getElementById("name").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const phone = document.getElementById("phone").value.trim();
 
+      if (!name || !address || !phone) {
+        alert("Please fill all shipping details");
+        return;
+      }
+
+      const total = cart.reduce((s, i) => s + i.price, 0);
+
+      const options = {
+        key: "rzp_live_S8X4cn0FFuLl30",
+        amount: total * 100,
+        currency: "INR",
+        name: "Premium Store",
+        description: "Payment for your order",
+        handler: function (response) {
+          alert("Payment Successful! Order Placed 🎉");
+          localStorage.removeItem("cart");
+          window.location.href = "index.html";
+        },
+        prefill: {
+          name: name,
+          contact: phone
+        },
+        theme: { color: "#232f3e" }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+  </script>
 </body>
+
 </html>
