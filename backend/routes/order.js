@@ -34,4 +34,3 @@ router.get("/my-orders", authMiddleware, async (req, res) => {
 });
 
 module.exports = router;
-console.log("USER:", req.user.id);

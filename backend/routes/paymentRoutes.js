@@ -1,6 +1,6 @@
 const express = require("express");
 const crypto = require("crypto");
-const razorpay = require("../config/razorpay");
+const razorpay = require("../config/payment");
 
 const router = express.Router();
 

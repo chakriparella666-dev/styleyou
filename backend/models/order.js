@@ -1,4 +1,3 @@
-// models/order.js
 const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema({
@@ -18,7 +17,5 @@ const orderSchema = new mongoose.Schema({
     default: Date.now
   }
 });
-console.log("USER:", req.user.id);
-
 
 module.exports = mongoose.model("Order", orderSchema);

@@ -1,31 +1,31 @@
+require("dotenv").config();
 const express = require("express");
-const Razorpay = require("razorpay");
+const mongoose = require("mongoose");
 const cors = require("cors");
+const authRoutes = require("./routes/auth");
+const orderRoutes = require("./routes/order");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-const razorpay = new Razorpay({
-  key_id: "rzp_live_S8X4cn0FFuLl30",
-  key_secret: "MiEDcDD3YsNrrN74lVqUfSvr",
-});
+// MongoDB Connection
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.error("MongoDB connection error:", err));
 
-app.post("/create-order", async (req, res) => {
-  const options = {
-    amount: 199900, // ₹1999 in paise
-    currency: "INR",
-    receipt: "order_rcptid_11",
-  };
+// Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api", paymentRoutes);
 
-  try {
-    const order = await razorpay.orders.create(options);
-    res.json(order);
-  } catch (err) {
-    res.status(500).send(err);
-  }
-});
+// Export for Vercel
+module.exports = app;
 
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
-});
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
